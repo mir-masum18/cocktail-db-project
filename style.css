@@ -1,0 +1,70 @@
+:root {
+  --plum: #2d1836;
+  --berry: #b4235a;
+  --lime: #d7ee6b;
+  --salt: #f6f5f8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--salt);
+  color: var(--plum);
+}
+
+h1, h2, h3, .brand { font-family: "Fraunces", Georgia, serif; }
+
+/* Navbar, hero and footer */
+.site-nav, .hero, .site-footer { background: var(--plum); color: #fff; }
+.brand { font-weight: 800; }
+.hero { padding: 3.5rem 0; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); color: var(--lime); }
+.search-box { max-width: 600px; }
+.site-footer a { color: var(--lime); }
+
+.btn-brand { background: var(--berry); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: #921a48; color: #fff; }
+.btn-brand:disabled { background: var(--berry); color: #fff; }
+
+/* Drink cards */
+.drink-card {
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(45, 24, 54, .12);
+  transition: transform .25s, box-shadow .25s;
+}
+.drink-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(45, 24, 54, .22);
+}
+.drink-card img { aspect-ratio: 1; object-fit: cover; }
+
+/* Selected drinks panel */
+.group-panel {
+  background: #fff;
+  border-radius: 1rem;
+  border-top: 6px solid var(--berry);
+  box-shadow: 0 4px 14px rgba(45, 24, 54, .1);
+}
+.count-badge { background: var(--plum); }
+
+/* Keep the panel visible while scrolling on large screens */
+@media (min-width: 992px) {
+  .group-panel { position: sticky; top: 80px; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 2px dashed #c9bfd0;
+  border-radius: 1rem;
+  font-size: 1.2rem;
+}
+
+.modal-body img { border-radius: .75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drink-card { transition: none; }
+}
